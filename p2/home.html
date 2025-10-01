@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VAZIO.COM - Menu estilo Netflix</title>
+
+  <!-- Bootstrap, Font Awesome e AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-color: #141414;
+      --text-color: #e5e5e5;
+      --card-bg: #222222;
+      --sidebar-bg: #111;
+      --sidebar-hover-bg: #e50914; /* vermelho Netflix */
+      --sidebar-width-collapsed: 60px;
+      --sidebar-width-expanded: 240px;
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #ffffff;
+      --card-bg: #1e1e1e;
+      --sidebar-bg: #111;
+      --sidebar-hover-bg: #e50914;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding-top: 70px;
+      margin: 0;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #111;
+      border-bottom: none;
+      box-shadow: none;
+    }
+
+    /* Sidebar estilo Netflix */
+    .sidebar {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width-collapsed);
+      background-color: var(--sidebar-bg);
+      color: var(--text-color);
+      transition: width 0.3s ease;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding-top: 20px;
+      z-index: 1030;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sidebar:hover {
+      width: var(--sidebar-width-expanded);
+      align-items: flex-start;
+      padding-left: 20px;
+    }
+
+    .sidebar h5 {
+      color: var(--text-color);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+      padding-left: 10px;
+      width: 100%;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .sidebar:hover h5 {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      color: var(--text-color);
+      text-decoration: none;
+      padding: 12px 10px;
+      font-weight: 500;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: background-color 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+
+    .sidebar a i {
+      min-width: 30px;
+      font-size: 1.3rem;
+      margin-right: 10px;
+      text-align: center;
+    }
+
+    /* Esconde texto quando sidebar colapsada */
+    .sidebar:not(:hover) a span {
+      display: none;
+    }
+
+    /* Mostra texto quando expandida */
+    .sidebar:hover a span {
+      display: inline;
+    }
+
+    /* Efeito hover vermelho Netflix */
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: var(--sidebar-hover-bg);
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Ajusta margem do conteúdo principal */
+    .main-content {
+      margin-left: var(--sidebar-width-collapsed);
+      padding: 20px;
+      min-height: calc(100vh - 70px);
+      transition: margin-left 0.3s ease;
+    }
+
+    .sidebar:hover ~ .main-content {
+      margin-left: var(--sidebar-width-expanded);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #e5e5e5;
+    }
+
+    .header .text-primary {
+      color: var(--sidebar-hover-bg);
+    }
+
+    /* Hero image */
+    .hero-image {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .hero-image img {
+      max-width: 90%;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      transition: transform 0.3s;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px var(--sidebar-hover-bg);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--sidebar-bg);
+      color: var(--text-color);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      clear: both;
+      width: 100%;
+      position: relative;
+      bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--text-color);
+      margin: 0 8px;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: var(--sidebar-hover-bg);
+      text-decoration: none;
+    }
+
+    /* Botão modo escuro */
+    .toggle-dark {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand text-light" href="#">VAZIO.COM</a>
+      <button class="btn btn-sm btn-outline-light toggle-dark" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i> Modo Escuro
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="sidebar d-none d-md-flex flex-column">
+    <h5>Menu</h5>
+    <a href="/" class="active"><i class="fas fa-home"></i> <span>Home</span></a>
+    <a href="/quem_somos"><i class="fas fa-user"></i> <span>Quem Somos</span></a>
+    <a href="/fale_conosco"><i class="fas fa-envelope"></i> <span>Fale Conosco</span></a>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="main-content">
+    <div class="header" data-aos="fade-down">
+      <h1>Olá, seja bem-vindo ao</h1>
+      <h1><span class="text-primary">VAZIO.COM!</span></h1>
+    </div>
+
+    <div class="hero-image" data-aos="zoom-in">
+      <img src="unnamed.png" alt="Imagem principal" height="200" width="200" />
+    </div>
+
+    <div class="row g-4" data-aos="fade-up">
+      <div class="col-md-4">
+        <div class="card p-3 h-100">
+          <h5 class="card-title">Card 1</h5>
+          <p class="card-text">Este é um exemplo de conteúdo no card 1.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 h-100">
+          <h5 class="card-title">Card 2</h5>
+          <p class="card-text">Você pode colocar qualquer informação aqui.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 h-100">
+          <h5 class="card-title">Card 3</h5>
+          <p class="card-text">Os cards são responsivos e animados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-5">
+    <p>&copy; 2025 VAZIO.COM - Todos os direitos reservados.</p>
+    <div>
+      <a href="#" class="text-light"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="text-light"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="text-light"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const icon = document.querySelector('.toggle-dark i');
+      icon.classList.toggle('fa-sun');
+      icon.classList.toggle('fa-moon');
+    }
+  </script>
+</body>
+</html>
